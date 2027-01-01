@@ -15,3 +15,5 @@ alias remove-none-images="docker image prune -f"
 # Java
 alias change-java='sudo update-alternatives --config java'
 alias dependency-check='mvn org.owasp:dependency-check-maven:aggregate'
+# git
+alias clean-branches='git fetch -p && LC_ALL=C git branch -vv | awk '\''/: gone]/ && $1 !~ /^[*+]$/ {print $1}'\'' | xargs -r git branch -d'
